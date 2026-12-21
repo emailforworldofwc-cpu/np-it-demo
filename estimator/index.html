@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>NP-IT Estimator</title><link rel="icon" href="../assets/mark.png">
+<script src="../assets/theme-init.js"></script><link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/site.js"></script><script type="module" src="../assets/estimator-BgIDUUHl.js"></script>
+</head><body>
+<a class="skip-link" href="#main">К основному содержимому</a>
+<header class="site-header" data-site-header><div class="shell header-inner">
+<div class="header-leading"><a class="brand" href="../" aria-label="NP-IT — главная"><span class="brand-mark" aria-hidden="true"></span>NP-IT</a>
+<a class="button button-secondary context-back" href="../"><span aria-hidden="true">←</span><span>Вернуться на главную</span></a><h1 class="page-title" tabindex="-1">NP-IT Estimator</h1></div>
+<div class="header-actions"><label class="theme-switch" data-theme-control hidden><span class="sr-only">Тема оформления</span><select data-theme-select><option value="system">Авто</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label><button class="menu-button" aria-expanded="false" aria-controls="site-nav" hidden>Меню</button></div>
+<nav class="site-nav" id="site-nav" aria-label="Основная навигация"><a data-campus-nav href="../#campus">Решения</a><a href="../services/">Услуги</a><a data-campus-nav href="../#campus">Подход</a><a class="button button-primary estimator-nav-link" href="../estimator/">Рассчитать</a></nav>
+</div></header>
+<main id="main" tabindex="-1">
+<section class="shell nc-estimator estimator-body"><div class="estimate-top"><form class="estimator-panel estimator-form" data-demo-form>
+<fieldset class="estimator-fields"><legend>Параметры объекта</legend>
+<div class="estimator-field"><label>Тип объекта <select name="site"><option value="office">Офис</option><option value="warehouse">Склад</option><option value="production">Производство</option><option value="retail">Магазин</option></select></label></div>
+<div class="estimator-numbers"><label class="estimator-field">Площадь, м² <input name="area" type="number" min="25" max="1200" required></label><label class="estimator-field">Рабочие места <input name="workplaces" type="number" min="1" max="36" required></label></div>
+<div class="estimator-field"><label>Тип ПК <select name="pcType"><option value="desktop">Стандартный</option><option value="protected">Промышленный</option><option value="pos">Кассовый</option><option value="allInOne">Моноблок</option></select></label></div></fieldset>
+<fieldset class="estimator-fields"><legend>Комплектация</legend><div class="estimator-checklist">
+<label class="estimator-choice"><input type="checkbox" checked disabled> Проводная сеть</label><label class="estimator-choice"><input type="checkbox" name="wifi"> Wi-Fi</label><label class="estimator-choice"><input type="checkbox" name="video"> Видеонаблюдение</label><label class="estimator-choice"><input type="checkbox" name="printing"> МФУ</label></div></fieldset>
+
+</form><section class="estimator-panel estimate-visual" data-estimate-visual aria-label="Визуализация объекта">
+    <div class="estimate-visual-head">
+        <h2>Визуализация объекта</h2>
+        <div aria-label="Вид модели">
+            <button type="button" class="button button-secondary" data-quick-view="detail" aria-pressed="true">3D</button>
+            <button type="button" class="button button-secondary" data-quick-view="plan" aria-pressed="false">Чертёж</button>
+        </div>
+    </div>
+    <div class="estimate-viewport">
+        <svg data-quick-plan aria-label="Условный чертёж" hidden></svg>
+        <div data-quick-three aria-label="Условная 3D-модель"></div>
+    </div>
+    <p role="status" data-quick-status>Условная модель</p>
+</section>
+</div>
+<section class="estimator-result demo-result"><h2>Три варианта оснащения</h2><p data-demo-summary role="status" class="estimator-note"></p>
+<div data-demo-results class="estimator-comparison"></div><div class="estimate-actions"><button data-demo-print class="button button-secondary">Печать / PDF</button><a data-demo-open class="button button-primary" href="../studio/">Расширенный режим</a></div>
+<template id="demo-card"><article class="estimator-variant"><div class="estimator-variant-header"><h3></h3><p class="estimator-amount" data-amount></p></div>
+<dl class="estimator-breakdown"><div><dt>Оборудование</dt><dd data-equipment></dd></div><div><dt>Материалы</dt><dd data-materials></dd></div><div><dt>Работы</dt><dd data-works></dd></div></dl><button class="button button-secondary" aria-pressed="false">Выбрать</button></article></template>
+</section></section></main>
+<footer class="site-footer"><div class="shell footer-inner"><a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>NP-IT</a><p>Демонстрационная версия · синтетические данные</p></div></footer>
+</body></html>

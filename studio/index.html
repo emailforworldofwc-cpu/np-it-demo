@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Infrastructure Studio</title><link rel="icon" href="../assets/mark.png">
+<script src="../assets/theme-init.js"></script><link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/site.js"></script><link rel="stylesheet" href="../assets/studio-D_OAmTzO.css"><script type="module" src="../assets/studio-BYDdTvTa.js"></script>
+</head><body>
+<a class="skip-link" href="#main">К основному содержимому</a>
+<header class="site-header" data-site-header><div class="shell header-inner">
+<div class="header-leading"><a class="brand" href="../" aria-label="NP-IT — главная"><span class="brand-mark" aria-hidden="true"></span>NP-IT</a>
+<a class="button button-secondary context-back" href="../estimator/"><span aria-hidden="true">←</span><span>Вернуться к расчёту</span></a><h1 class="page-title" tabindex="-1">Infrastructure Studio</h1></div>
+<div class="header-actions"><label class="theme-switch" data-theme-control hidden><span class="sr-only">Тема оформления</span><select data-theme-select><option value="system">Авто</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label><button class="menu-button" aria-expanded="false" aria-controls="site-nav" hidden>Меню</button></div>
+<nav class="site-nav" id="site-nav" aria-label="Основная навигация"><a data-campus-nav href="../#campus">Решения</a><a href="../services/">Услуги</a><a data-campus-nav href="../#campus">Подход</a><a class="button button-primary estimator-nav-link" href="../estimator/">Рассчитать</a></nav>
+</div></header>
+<main id="main" tabindex="-1"><div class="shell geometry-studio" data-geometry-studio data-source="demo"><div class="geometry-layout">
+    <aside class="card geometry-form">
+        <h2>Расширенный расчёт</h2>
+        <form class="estimator-panel estimator-form" data-demo-form>
+<fieldset class="estimator-fields"><legend>Параметры объекта</legend>
+<div class="estimator-field"><label>Тип объекта <select name="site"><option value="office">Офис</option><option value="warehouse">Склад</option><option value="production">Производство</option><option value="retail">Магазин</option></select></label></div>
+<div class="estimator-numbers"><label class="estimator-field">Площадь, м² <input name="area" type="number" min="25" max="1200" required></label><label class="estimator-field">Рабочие места <input name="workplaces" type="number" min="1" max="36" required></label></div>
+<div class="estimator-field"><label>Тип ПК <select name="pcType"><option value="desktop">Стандартный</option><option value="protected">Промышленный</option><option value="pos">Кассовый</option><option value="allInOne">Моноблок</option></select></label></div></fieldset>
+<fieldset class="estimator-fields"><legend>Комплектация</legend><div class="estimator-checklist">
+<label class="estimator-choice"><input type="checkbox" checked disabled> Проводная сеть</label><label class="estimator-choice"><input type="checkbox" name="wifi"> Wi-Fi</label><label class="estimator-choice"><input type="checkbox" name="video"> Видеонаблюдение</label><label class="estimator-choice"><input type="checkbox" name="printing"> МФУ</label></div></fieldset>
+<fieldset class="estimator-fields"><legend>Оборудование</legend><div class="estimator-numbers"><label class="estimator-field">Точки Wi-Fi <input type="number" name="accessPoints" min="0" max="12" required></label><label class="estimator-field">Камеры <input type="number" name="cameras" min="0" max="12" required></label><label class="estimator-field">Шкафы <input type="number" name="racks" min="1" max="5" required></label></div></fieldset>
+</form>
+        <label class="field">Комплектация
+            <select id="tier">
+                <option value="rational">Рациональный</option>
+                <option value="balanced">Сбалансированный</option>
+                <option value="resilient">Повышенная надёжность</option>
+            </select>
+        </label>
+        <p id="quote" class="geometry-quote" aria-live="polite"></p>
+        <p id="geometry-note" class="muted"></p>
+        <p id="inventory" class="summary"></p>
+        <ul id="estimate-issues" class="geometry-issues" hidden></ul>
+        <details id="constraints">
+            <summary>Пределы и способы прокладки</summary>
+            <div class="switches">
+                <label><input id="method-surface" type="checkbox"> Напольный короб</label>
+                <label><input id="method-floor" type="checkbox"> Скрытая гофра в полу</label>
+                <label><input id="method-ceiling" type="checkbox"> Лотки и колонны</label>
+            </div>
+            <div id="limits" class="fields"></div>
+            <p class="muted summary" id="effective"></p>
+        </details>
+        <details>
+            <summary>Сравнение шкафов по маршрутам</summary>
+            <div class="switches">
+                <label class="field">Порты <select id="ports"></select></label>
+                <label class="field">Резерв портов, % <input id="reserve" type="number" min="0" max="90" step="1"></label>
+                <label><input id="failover" type="checkbox"> Переназначение N+1</label>
+            </div>
+            <div class="toolbar">
+                <button id="opt">Сравнить 1 / 2 шкафа</button><button id="apply" disabled>Применить вариант</button>
+                <span id="comparison" role="status"></span>
+            </div>
+            <div class="table-wrap">
+                <table id="variants" hidden>
+                    <thead><tr><th>Шкафы</th><th>Допуск</th><th>Кабель с запасом</th><th>Макс. канал</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div class="metrics" id="metrics"></div>
+            <p id="loads" class="summary"></p>
+            <details id="issue-box" hidden><summary id="issue-count"></summary><ul id="issues"></ul></details>
+        </details>
+    </aside>
+    <div class="geometry-right">
+        <article class="card geometry-work">
+            <div class="toolbar geometry-toolbar" id="modes">
+                <div class="toolbar">
+                    <button data-mode="plan" class="active">Чертёж</button>
+                    <button data-mode="simple">Spatial 3D</button>
+                    <button data-mode="detail">Nordic 3D</button>
+                </div>
+                <label class="field">Объект <select id="objects"></select></label>
+                <label class="field">Планировка <select id="scenario"></select></label>
+                <label class="field">Качество <select id="quality">
+                    <option value="auto">Авто</option><option value="low">Низкое</option>
+                    <option value="medium">Среднее</option><option value="high">Высокое</option>
+                </select></label>
+                <button data-tool="orbit" aria-pressed="false" disabled>Обзор 3D</button>
+            </div>
+            <div class="toolbar geometry-camera" id="camera-controls" hidden>
+                <label class="field">Направление камеры <input id="camera-angle" type="range" min="0" max="359" step="1"></label>
+                <output id="angle-value" for="camera-angle"></output>
+                <button data-tool="aim" aria-pressed="false" disabled>Направить CCTV</button>
+            </div>
+            <div id="view" class="view" data-tool="edit">
+                <svg id="plan" aria-label="Инженерный чертёж"></svg>
+                <div id="three" hidden></div>
+                <div class="badge" id="badge"></div>
+            </div>
+            <div class="toolbar actions">
+                <button data-tool="edit" aria-pressed="true">Перемещение</button>
+                <button id="group">Сгруппировать</button><button id="ungroup">Разгруппировать</button>
+                <button id="clear">Снять выбор</button><button id="undo">Отменить шаг</button><button id="reset">Сбросить размещение</button>
+                <button id="add">+ Шкаф</button><button id="remove">Удалить шкаф</button><button id="merge">Слить два шкафа</button>
+            </div>
+            <p class="summary" id="selection" aria-live="polite"></p>
+            <p class="muted summary" id="hint">Shift + клик добавляет к выбору. Розетки можно двигать отдельно.</p>
+            <p class="muted summary" id="status" role="status">Загружается планировка…</p>
+            <p class="alert summary" id="routing-warning" role="status" hidden></p>
+            <p id="perf" class="summary muted" hidden></p>
+        </article>
+        <div class="card">
+            <h2>Слои сцены</h2>
+            <div id="layers" class="layer-list"></div>
+            <p class="muted summary">Контуры и зоны покрытия условные.</p>
+            <details id="geometry-inspector">
+                <summary>Подключение и параметры выбранного объекта</summary>
+                <div class="toolbar">
+                    <button data-step="-1,0" aria-label="Влево">←</button><button data-step="1,0" aria-label="Вправо">→</button>
+                    <button data-step="0,-1" aria-label="Вверх">↑</button><button data-step="0,1" aria-label="Вниз">↓</button>
+                </div>
+                <div id="inspector"></div>
+                <label class="field">От шкафа до устройства <select id="line"><option value="">Не выбрано</option></select></label>
+                <div id="chain" hidden></div>
+                <p class="muted summary" id="line-note">Выберите подключение, чтобы выделить весь путь.</p>
+                <details id="manual-routes">
+                    <summary>Коррекция трассы</summary>
+                    <label class="field">Участок выбранного пути <select id="edge"></select></label>
+                    <button id="edge-toggle" disabled>Исключить участок</button>
+                </details>
+            </details>
+        </div>
+    </div>
+</div>
+</div></main>
+<footer class="site-footer"><div class="shell footer-inner"><a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>NP-IT</a><p>Демонстрационная версия · синтетические данные</p></div></footer>
+</body></html>
